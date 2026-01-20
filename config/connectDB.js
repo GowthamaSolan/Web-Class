@@ -1,0 +1,1 @@
+const mongourl = process.env.mongourl
