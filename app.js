@@ -4,6 +4,7 @@ const express = require("express")
 const session = require("express-session")
 const userRoute = require("./routes/userroutes")
 const adminRoute = require('./routes/adminRoutes')
+const connectDB  = require('./config/connectDB')
 const app = express()
 
 
@@ -23,6 +24,7 @@ app.use(adminRoute)
 const port = process.env.PORT
 
 app.listen(port,()=>{
+    connectDB()
     console.log(`Server started on ${port}`)
 })
 
