@@ -3,7 +3,7 @@
  const adminHomePage = async(req , res, next)=>{
     try {
         if(req.session.adminLogin){
-            res.render("adminhome")
+            res.render("admin/adminhome")
         } else {
             res.redirect("/admin/login")
         }
@@ -17,7 +17,7 @@
         if(req.session.adminLogin){
             res.redirect('/admin')
         } else {
-            res.render("adminLogin")
+            res.render("admin/adminLogin")
         }
     } catch (error) {
         console.log(error)
@@ -36,7 +36,7 @@ const adminLogin = async(req,res,next)=>{
             req.session.adminLogin = true;
             res.redirect("/admin")
         } else {
-            res.render("adminLogin", { message: "Invalid username or password" })
+            res.render("admin/adminLogin", { message: "Invalid username or password" })
         }
     } catch (error) {
         console.log("Admin Login error:", error)

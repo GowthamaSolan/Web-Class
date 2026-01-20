@@ -1,9 +1,11 @@
+const connectDB  = require('../config/connectDB')
+
 const loginPage = async (req,res,next) => {
     try {
         if(req.session.login){
             res.redirect("/home")
         } else {
-            res.render("index")
+            res.render("user/index")
         }
     } catch (error) {
         console.log(error)
@@ -13,7 +15,7 @@ const loginPage = async (req,res,next) => {
 const homePage = async(req,res,next)=>{
     try {
         if(req.session.login){
-            res.render("home",{username:"Raj"})
+            res.render("user/home",{username:"Raj"})
         } else {
             res.redirect("/")
         }
@@ -43,9 +45,34 @@ const logoutPost = async(req,res)=>{
     }
 }
 
+const signUpPage = async(req,res,next)=>{
+    try {
+        if(req.session.login){
+
+        } else {
+            res.render('user/signup')
+        }
+    } catch (error) {
+        console.log("Error",error)
+    }
+}
+
+const signupPost = async(req,res,next)=>{
+    try {
+        console.log("Req.body===>",req.body)
+        const user = await connectDB()
+        await user.insertOne({name:req.body.Name,email:req.body.Email,phone:req.body.Phone})
+        res.redirect("/signup")
+    } catch (error) {
+        console.log(error)
+    }
+}
+
 module.exports = {
     loginPage,
     homePage,
     loginPost,
-    logoutPost
+    logoutPost,
+    signUpPage,
+    signupPost
 }
