@@ -21,5 +21,47 @@
  <form action="/admin/logout" method="POST" style="position: absolute; top: 10%; right: 10%;">
          <button type="submit" style="width: 100px; height: 50px;">Logout</button>
          </form>
+         <table>
+            <tr>
+                <td>Name</td>
+                <td>Email</td>
+                <td>Phone</td>
+                <td>Action</td>
+            </tr>
+            <% for(let i=0;i<userDatas.length;i++){ %>
+                <tr>
+                    <td>
+                        <%= userDatas[i].name %>
+                    </td>
+                    <td>
+                        <%= userDatas[i].email %>
+                    </td>
+                    <td>
+                        <%= userDatas[i].phone %>
+                    </td>
+                    <td>
+                        <% if(userDatas[i].isActive){ %>
+                            <Button onclick="actionButton(userDatas[i]._id),'block'">
+                                Block
+                            </Button>
+                        <% } else { %>
+                            <Button onclick="actionButton(userDatas[i]._id),'unblock'">
+                                Unblock
+                            </button>
+                        <% } %>
+                    </td>
+                </tr>
+            <% } %>
+            </table>
+            <script>
+                function actionButton(userId,action){
+                    console.log("Button Clicked")
+                    if(action=="block"){
+
+                    } else {
+
+                    }
+                }
+            </script>
 </body>
 </html>

@@ -1,4 +1,5 @@
 const connectDB  = require('../config/connectDB')
+const userCollection = require('../model/userSchema')
 
 const loginPage = async (req,res,next) => {
     try {
@@ -60,8 +61,7 @@ const signUpPage = async(req,res,next)=>{
 const signupPost = async(req,res,next)=>{
     try {
         console.log("Req.body===>",req.body)
-        const user = await connectDB()
-        await user.insertOne({name:req.body.Name,email:req.body.Email,phone:req.body.Phone})
+        await userCollection.insertOne({name:req.body.Name,email:req.body.Email,phone:req.body.Phone})
         res.redirect("/signup")
     } catch (error) {
         console.log(error)

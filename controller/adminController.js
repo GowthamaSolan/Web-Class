@@ -1,9 +1,11 @@
-
+const userCollection = require('../model/userSchema')
 
  const adminHomePage = async(req , res, next)=>{
     try {
         if(req.session.adminLogin){
-            res.render("admin/adminhome")
+            const userDatas = await userCollection.find()
+            // console.log(userDatas)
+            res.render("admin/adminhome",{userDatas})
         } else {
             res.redirect("/admin/login")
         }
@@ -27,11 +29,9 @@
 const adminLogin = async(req,res,next)=>{
     try {
         const { username, password } = req.body;
-        
-        // Simple hardcoded credentials check (in production, use database)
-        const adminUsername = "gowtham";
-        const adminPassword = "g12345";
-        
+        const adminUsername = process.env.ADMIN
+        const adminPassword = process.env.PASSWORD
+
         if(username === adminUsername && password === adminPassword) {
             req.session.adminLogin = true;
             res.redirect("/admin")
